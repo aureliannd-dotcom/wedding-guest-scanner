@@ -82,10 +82,10 @@ button.secondary {
   <h2>💍 Wedding Check-in</h2>
   <p>Panitia Penerima Tamu</p>
 
-  <div id="reader"></div>
-
-  <div class="petugas">
-  <p>PILIH PETUGAS</p>
+<!-- HALAMAN PILIH PETUGAS -->
+<div id="pagePetugas">
+  <h2>PILIH PETUGAS</h2>
+  <p>Silakan pilih petugas yang bertugas.</p>
 
   <button onclick="pilihPetugas('PANITIA 1')">
     PANITIA 1
@@ -95,7 +95,16 @@ button.secondary {
     PANITIA 2
   </button>
 </div>
-  <button id="startButton" class="hidden" onclick="startScanner()">
+
+<!-- HALAMAN SCANNER -->
+<div id="pageScanner" class="hidden">
+
+  <h2>QR CHECK-IN</h2>
+  <p id="namaPetugas"></p>
+
+  <div id="reader"></div>
+
+  <button id="startButton" onclick="startScanner()">
     MULAI SCAN QR
   </button>
 
@@ -114,11 +123,11 @@ button.secondary {
   </div>
 
   <div class="message" id="message">
-    Silakan pilih petugas terlebih dahulu.
+    Tekan MULAI SCAN QR untuk memulai.
   </div>
 
-</div>
-
+</div>  
+  
 <script>
 const API_URL =
 "https://script.google.com/macros/s/AKfycbzSP2UVxdGQItoABtYbXHderFdPRxanCwYjdjqoYrMNhARoSU5rYk9nfoGKa1RroasTdw/exec";
@@ -160,9 +169,14 @@ if (petugas) {
 function pilihPetugas(nama) {
   selectedPetugas = nama;
 
+  document.getElementById("pagePetugas").classList.add("hidden");
+  document.getElementById("pageScanner").classList.remove("hidden");
+
+  document.getElementById("namaPetugas").textContent =
+    "Petugas: " + nama;
+
   document.getElementById("message").textContent =
-    "Petugas dipilih: " + nama;
-  document.getElementById("startButton").classList.remove("hidden");
+    "Tekan MULAI SCAN QR untuk memulai.";
 }
   
 async function startScanner() {
