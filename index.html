@@ -283,46 +283,43 @@ function onScanSuccess(decodedText) {
 }
 
 function confirmCheckin() {
-if (!scannedToken || !guestInfo) return;
+  if (!scannedToken || !guestInfo) return;
 
-const jumlahDatang = Number(
-  document.getElementById("jumlahDatang").value
-);
+  const jumlahDatang = Number(
+    document.getElementById("jumlahDatang").value
+  );
 
-if (
-  !Number.isInteger(jumlahDatang) ||
-  jumlahDatang < 1 ||
-  jumlahDatang > guestInfo.sisa
-) {
-  document.getElementById("message").textContent =
-    "Jumlah tamu tidak valid. Sisa kuota: " + guestInfo.sisa;
-  return;
-}
-
-document.getElementById("message").textContent =
-  "Menyimpan check-in...";
-
-apiRequest("checkin", scannedToken, function(data) {
-  document.getElementById("result").style.display = "none";
-
-  if (data && data.success) {
+  if (
+    !Number.isInteger(jumlahDatang) ||
+    jumlahDatang < 1 ||
+    jumlahDatang > guestInfo.sisa
+  ) {
     document.getElementById("message").textContent =
-      "✓ CHECK-IN BERHASIL\n" +
-      data.nama + "\n" +
-      "Datang sekarang: " + jumlahDatang + " orang\n" +
-      "Total hadir: " + data.hadir + " orang\n" +
-      "Sisa kuota: " + data.sisa + " orang";
-  } else {
-    document.getElementById("message").textContent =
-      data.message || "Check-in gagal.";
+      "Jumlah tamu tidak valid. Sisa kuota: " + guestInfo.sisa;
+    return;
   }
 
-  setTimeout(resetScanner, 2500);
+  document.getElementById("message").textContent =
+    "Menyimpan check-in...";
 
-}, selectedPetugas, jumlahDatang);
-  
+  apiRequest("checkin", scannedToken, function(data) {
+    document.getElementById("result").style.display = "none";
+
+    if (data && data.success) {
+      document.getElementById("message").textContent =
+        "✓ CHECK-IN BERHASIL\n" +
+        data.nama + "\n" +
+        "Datang sekarang: " + jumlahDatang + " orang\n" +
+        "Total hadir: " + data.hadir + " orang\n" +
+        "Sisa kuota: " + data.sisa + " orang";
+    } else {
+      document.getElementById("message").textContent =
+        data.message || "Check-in gagal.";
+    }
+
     setTimeout(resetScanner, 2500);
-  }, selectedPetugas);
+
+  }, selectedPetugas, jumlahDatang);
 }
 
 function showError(message) {
