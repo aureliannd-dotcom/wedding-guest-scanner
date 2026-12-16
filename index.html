@@ -84,6 +84,17 @@ button.secondary {
 
   <div id="reader"></div>
 
+  <div class="petugas">
+  <p>PILIH PETUGAS</p>
+
+  <button onclick="pilihPetugas('PANITIA 1')">
+    PANITIA 1
+  </button>
+
+  <button onclick="pilihPetugas('PANITIA 2')">
+    PANITIA 2
+  </button>
+</div>
   <button id="startButton" onclick="startScanner()">
     MULAI SCAN QR
   </button>
@@ -114,10 +125,11 @@ const API_URL =
 
 let scanner = null;
 let scannedToken = "";
+let selectedPetugas = "";  
 let guestInfo = null;
 let busy = false;
 
-function apiRequest(action, token, callback) {
+function apiRequest(action, token, callback, petugas) {
   const script = document.createElement("script");
 
   window.weddingApiCallback = function(data) {
@@ -139,13 +151,26 @@ function apiRequest(action, token, callback) {
   url.searchParams.set("api", action);
   url.searchParams.set("token", token);
   url.searchParams.set("callback", "weddingApiCallback");
-
+if (petugas) {
+  url.searchParams.set("petugas", petugas);
+}
   script.src = url.toString();
   document.body.appendChild(script);
 }
+function pilihPetugas(nama) {
+  selectedPetugas = nama;
 
+  document.getElementById("message").textContent =
+    "Petugas dipilih: " + nama;
+}
 async function startScanner() {
   if (scanner) return;
+
+  if (!selectedPetugas) {
+    document.getElementById("message").textContent =
+      "Silakan pilih PANITIA 1 atau PANITIA 2 terlebih dahulu.";
+    return;
+  }
 
   document.getElementById("message").textContent =
     "Meminta akses kamera...";
@@ -229,7 +254,7 @@ function confirmCheckin() {
     }
 
     setTimeout(resetScanner, 2500);
-  });
+  }, selectedPetugas);
 }
 
 function showError(message) {
