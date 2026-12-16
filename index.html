@@ -257,10 +257,24 @@ function onScanSuccess(decodedText) {
         data.nama;
 
       document.getElementById("guestQuota").textContent =
-        data.kuota + " Orang";
+        "Kuota awal: " + data.kuota + " orang";
+
+      document.getElementById("guestAttendance").textContent =
+        "Sudah hadir: " + data.hadir + " orang | Sisa kuota: " + data.sisa + " orang";
+
+      document.getElementById("jumlahDatang").value = 1;
+      document.getElementById("jumlahDatang").max = data.sisa;
 
       document.getElementById("result").style.display = "block";
-      document.getElementById("message").textContent = "";
+
+      if (data.sisa <= 0) {
+        document.getElementById("message").textContent =
+          "Kuota undangan sudah terpenuhi.";
+        document.getElementById("jumlahDatang").disabled = true;
+      } else {
+        document.getElementById("message").textContent = "";
+        document.getElementById("jumlahDatang").disabled = false;
+      }
     });
 
   } catch (error) {
