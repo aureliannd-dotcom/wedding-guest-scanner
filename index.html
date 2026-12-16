@@ -337,6 +337,11 @@ async function resetScanner() {
   busy = false;
 
   document.getElementById("result").style.display = "none";
+
+  document.getElementById("jumlahDatang").value = 1;
+  document.getElementById("jumlahDatang").disabled = false;
+  document.getElementById("jumlahDatang").removeAttribute("max");
+
   document.getElementById("message").textContent =
     "Arahkan kamera ke QR undangan.";
 
@@ -346,6 +351,7 @@ async function resetScanner() {
     } catch (error) {}
   }
 }
+  
 </script>
 </body>
 </html>
