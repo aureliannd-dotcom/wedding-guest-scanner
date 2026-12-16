@@ -113,6 +113,20 @@ button.secondary {
     <div class="name" id="guestName"></div>
     <h3 id="guestQuota"></h3>
 
+    <p id="guestAttendance"></p>
+
+<label for="jumlahDatang">
+  Jumlah tamu yang datang sekarang:
+</label>
+
+<input
+  type="number"
+  id="jumlahDatang"
+  min="1"
+  step="1"
+  value="1"
+>
+
     <button onclick="confirmCheckin()">
       KONFIRMASI CHECK-IN
     </button>
@@ -138,7 +152,7 @@ let selectedPetugas = "";
 let guestInfo = null;
 let busy = false;
 
-function apiRequest(action, token, callback, petugas) {
+function apiRequest(action, token, callback, petugas, jumlahDatang) {
   const script = document.createElement("script");
 
   window.weddingApiCallback = function(data) {
@@ -162,6 +176,9 @@ function apiRequest(action, token, callback, petugas) {
   url.searchParams.set("callback", "weddingApiCallback");
 if (petugas) {
   url.searchParams.set("petugas", petugas);
+}
+if (jumlahDatang !== undefined) {
+  url.searchParams.set("jumlahDatang", jumlahDatang);
 }
   script.src = url.toString();
   document.body.appendChild(script);
@@ -252,23 +269,44 @@ function onScanSuccess(decodedText) {
 }
 
 function confirmCheckin() {
-  if (!scannedToken || !guestInfo) return;
+if (!scannedToken || !guestInfo) return;
 
+const jumlahDatang = Number(
+  document.getElementById("jumlahDatang").value
+);
+
+if (
+  !Number.isInteger(jumlahDatang) ||
+  jumlahDatang < 1 ||
+  jumlahDatang > guestInfo.sisa
+) {
   document.getElementById("message").textContent =
-    "Menyimpan check-in...";
+    "Jumlah tamu tidak valid. Sisa kuota: " + guestInfo.sisa;
+  return;
+}
 
-  apiRequest("checkin", scannedToken, function(data) {
-    document.getElementById("result").style.display = "none";
+document.getElementById("message").textContent =
+  "Menyimpan check-in...";
 
-    if (data && data.success) {
-      document.getElementById("message").textContent =
-        "✓ CHECK-IN BERHASIL\n" +
-        data.nama + " (" + data.kuota + " orang)";
-    } else {
-      document.getElementById("message").textContent =
-        data.message || "Check-in gagal.";
-    }
+apiRequest("checkin", scannedToken, function(data) {
+  document.getElementById("result").style.display = "none";
 
+  if (data && data.success) {
+    document.getElementById("message").textContent =
+      "✓ CHECK-IN BERHASIL\n" +
+      data.nama + "\n" +
+      "Datang sekarang: " + jumlahDatang + " orang\n" +
+      "Total hadir: " + data.hadir + " orang\n" +
+      "Sisa kuota: " + data.sisa + " orang";
+  } else {
+    document.getElementById("message").textContent =
+      data.message || "Check-in gagal.";
+  }
+
+  setTimeout(resetScanner, 2500);
+
+}, selectedPetugas, jumlahDatang);
+  
     setTimeout(resetScanner, 2500);
   }, selectedPetugas);
 }
