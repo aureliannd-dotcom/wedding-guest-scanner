@@ -95,7 +95,7 @@ button.secondary {
     PANITIA 2
   </button>
 </div>
-  <button id="startButton" onclick="startScanner()">
+  <button id="startButton" class="hidden" onclick="startScanner()">
     MULAI SCAN QR
   </button>
 
@@ -114,7 +114,7 @@ button.secondary {
   </div>
 
   <div class="message" id="message">
-    Tekan MULAI SCAN QR untuk memulai.
+    Silakan pilih petugas terlebih dahulu.
   </div>
 
 </div>
@@ -162,7 +162,9 @@ function pilihPetugas(nama) {
 
   document.getElementById("message").textContent =
     "Petugas dipilih: " + nama;
+  document.getElementById("startButton").classList.remove("hidden");
 }
+  
 async function startScanner() {
   if (scanner) return;
 
