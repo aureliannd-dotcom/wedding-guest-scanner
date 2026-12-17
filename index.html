@@ -7,28 +7,39 @@
 <title>Wedding Guest Check-in</title>
 <script src="https://unpkg.com/html5-qrcode"></script>
 
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 20px;
   font-family: Arial, sans-serif;
-  background: #f3f5f4;
-  color: #263b35;
+  background: #F8F4EF;
+  color: #403735;
 }
 
 .card {
   max-width: 460px;
   margin: 25px auto;
-  background: white;
+  background: #FFFFFF;
   padding: 24px;
   border-radius: 20px;
-  box-shadow: 0 5px 25px #0001;
+  box-shadow: 0 5px 25px #803b3f12;
+  border: 1px solid #E8DDD5;
   text-align: center;
 }
 
-h2 { margin-top: 5px; }
+h2 {
+  margin-top: 5px;
+  color: #803b3f;
+}
+
+p {
+  color: #8A7771;
+}
 
 button {
   width: 100%;
@@ -36,15 +47,25 @@ button {
   margin-top: 12px;
   border: 0;
   border-radius: 10px;
-  background: #263b35;
-  color: white;
+  background: #803b3f;
+  color: #FFFFFF;
   font-size: 15px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #682F33;
 }
 
 button.secondary {
-  background: #e8eeeb;
-  color: #263b35;
+  background: #F8F4EF;
+  color: #803b3f;
+  border: 1px solid #E8DDD5;
+}
+
+button.secondary:hover {
+  background: #E8DDD5;
 }
 
 #reader {
@@ -56,7 +77,8 @@ button.secondary {
   display: none;
   padding: 18px;
   margin-top: 18px;
-  background: #f1f5f2;
+  background: #F8F4EF;
+  border: 1px solid #E8DDD5;
   border-radius: 14px;
 }
 
@@ -64,15 +86,55 @@ button.secondary {
   font-size: 23px;
   font-weight: bold;
   margin: 12px 0;
+  color: #803b3f;
 }
 
 .message {
   margin-top: 16px;
   font-size: 14px;
   line-height: 1.5;
+  color: #403735;
+  white-space: pre-line;
 }
 
-.hidden { display: none; }
+label {
+  display: block;
+  margin-top: 15px;
+  color: #403735;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #E8DDD5;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #FFFFFF;
+  color: #403735;
+}
+
+input:focus {
+  outline: none;
+  border-color: #803b3f;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    margin: 12px auto;
+    padding: 20px;
+  }
+}
 </style>
 </head>
 
